@@ -1,0 +1,158 @@
+MISE À JOUR DANS XAMPP (le plus simple, à refaire après chaque modification)
+  1. XAMPP : Apache et MySQL démarrés.
+  2. Dans le terminal de VS Code, dossier du projet :   npm run xampp
+     → construit le site et le copie dans C:\xampp\htdocs\dounea
+       (photos envoyées et api/config.php conservés).
+  3. Ouvrir http://localhost/dounea/admin/ puis Ctrl+F5.
+     En bas du menu de gauche doit être écrit « Admin version 11 ».
+  4. Admin → Images & vidéos → « Diagnostic » : tout doit être vert.
+
+DOUNÉA — SITE + ESPACE ADMINISTRATEUR
+Guide d'installation
+==================================================
+
+CE QUE CONTIENT LE SITE (dossier dist/ après « npm run build »)
+---------------------------------------------------------------
+  index.html, assets/   Le site public (4 pages, vidéos, animations).
+  admin/                L'espace administrateur (adresse : votre-site/admin/).
+  api/                  Le moteur PHP : demandes, statistiques, PDF, images & vidéos.
+  api/config.php        Les réglages (accès MySQL, code d'installation, e-mail).
+  api/dounea.sql        Le script qui crée les tables MySQL (à importer une fois).
+  uploads/              Les images et vidéos envoyées depuis l'admin.
+  medias.json           La liste des emplacements d'images / vidéos (pour l'admin).
+
+==================================================
+A. TESTER SUR VOTRE ORDINATEUR AVEC XAMPP
+==================================================
+  1. Ouvrez le panneau XAMPP et démarrez « Apache » et « MySQL ».
+  2. Créez la base : http://localhost/phpmyadmin → « Nouvelle base de données »
+     → nom : dounea → interclassement : utf8mb4_unicode_ci → « Créer ».
+     Puis onglet « Importer » → fichier api/dounea.sql → « Exécuter ».
+     (Facultatif : sans import, l'API crée les tables toute seule.)
+  3. api/config.php est déjà réglé pour XAMPP : base « dounea », utilisateur
+     « root », mot de passe vide. Ne changez rien si c'est votre cas.
+  4. Dans le dossier du projet : npm run build
+     Copiez TOUT le contenu de dist/ dans C:\xampp\htdocs\dounea\
+  5. Ouvrez http://localhost/dounea/        (le site)
+     et      http://localhost/dounea/admin/  (l'administration)
+     Première visite de l'admin : code d'installation (celui de api/config.php),
+     puis identifiant et mot de passe (10 caractères minimum).
+  6. Faites une demande depuis la page Contact : elle apparaît dans l'admin
+     (carte « Nouvelle demande » + menu Réservations).
+
+  Mettre à jour après une modification du code :
+     npm run build, puis recopiez dist/ dans htdocs\dounea\ en REMPLAÇANT les
+     fichiers, sans supprimer le dossier uploads\ (vos images et vidéos).
+
+  Envoyer de grosses vidéos avec XAMPP :
+     Ouvrez C:\xampp\php\php.ini (bouton « Config » d'Apache → PHP (php.ini)),
+     cherchez et réglez :   upload_max_filesize = 64M
+                            post_max_size = 70M
+     enregistrez, puis « Stop » / « Start » sur Apache. La limite s'affiche
+     dans l'admin, page « Images & vidéos ».
+
+  Travailler avec « npm run dev » (pour le développeur) :
+     si XAMPP tourne avec le site dans htdocs\dounea\, « npm run dev » suffit :
+     les demandes et l'admin passent par XAMPP. Sinon, ouvrez 2 terminaux :
+     « npm run dev » et « npm run api ».
+     « npm run api » a besoin de php dans le PATH ; sinon :
+        C:\xampp\php\php.exe -S localhost:8000 -t public
+     Site : http://localhost:5173  —  admin : http://localhost:5173/admin/
+     (les fichiers envoyés vont alors dans public\uploads\).
+
+  E-mails en local : avec mail(), rien ne part depuis XAMPP. Pour recevoir les
+  alertes même en local, admin → Paramètres → « Serveur d'envoi (SMTP) »
+  (ex. Gmail : smtp.gmail.com, port 587, STARTTLS, adresse Gmail + mot de passe
+  d'application), puis « Envoyer un e-mail de test ».
+  Le message WhatsApp n'arrive à Dounéa que si le client appuie sur « Envoyer »
+  dans WhatsApp. La preuve qu'une demande est bien reçue : elle apparaît dans
+  l'admin (menu Réservations). Si le site affiche « Demande non enregistrée »,
+  l'API PHP n'a pas répondu (XAMPP éteint, ou site ouvert sur la mauvaise adresse).
+
+==================================================
+B. METTRE EN LIGNE CHEZ UN HÉBERGEUR
+==================================================
+  Il faut : PHP 7.4 ou plus (extension PDO MySQL), une base MySQL ou MariaDB,
+  un nom de domaine et le HTTPS (souvent gratuit, « Let's Encrypt »).
+
+  1. Créez la base chez l'hébergeur (cPanel : « Bases de données MySQL » ;
+     Hostinger hPanel : « Bases de données ») : une base, un utilisateur avec
+     un mot de passe solide, et TOUS LES PRIVILÈGES de cet utilisateur sur la base.
+  2. phpMyAdmin → votre base → « Importer » → api/dounea.sql → « Exécuter ».
+     (Pour garder vos données de test XAMPP : exportez la base « dounea » depuis
+     http://localhost/phpmyadmin, onglet « Exporter », et importez ce fichier.)
+  3. Dans api/config.php : db_name, db_user, db_pass avec les informations
+     de l'étape 1 (db_host reste presque toujours « localhost ») ;
+     changez setup_code ; vérifiez notify_email.
+  4. Envoyez TOUT le contenu de dist/ dans public_html/ (gestionnaire de fichiers
+     ou FTP). Le dossier uploads/ doit pouvoir être écrit par PHP (droits 755).
+     Envoyez aussi vos images et vidéos de htdocs\dounea\uploads\ si vous en avez
+     ajouté en local.
+  5. Ouvrez https://votre-site.com/admin/ et créez le compte administrateur.
+  6. Testez une demande depuis la page Contact.
+
+  En cas d'« Erreur serveur » : vérifiez les informations db_ de config.php
+  (une faute de frappe suffit) et les droits de l'utilisateur sur la base.
+
+CE QUE L'ADMINISTRATEUR PEUT FAIRE
+----------------------------------
+  Tableau de bord   Visiteurs, demandes reçues, clics WhatsApp et appels, sur 7, 30
+                    ou 90 jours, avec l'évolution par rapport à la période précédente.
+                    Demandes à traiter, prochains rendez-vous, pages et soins les plus vus.
+  Réservations      Toutes les demandes du site, avec recherche (nom, téléphone,
+                    quartier) et filtres par statut, prestation et date.
+                    Statuts : En attente, Confirmée, Reportée, Annulée, Terminée.
+                    Pour chaque demande : message WhatsApp déjà rédigé selon le statut
+                    (confirmation, report, annulation), appel, tarif convenu, note
+                    interne, historique. Export CSV (ouvrable dans Excel).
+  Calendrier        Les rendez-vous du mois par statut ; détail jour par jour.
+  Clients           Fichier clients regroupé par téléphone, avec le nombre de demandes.
+  Prestations       Bouton « Ajouter une prestation » : page dédiée pour créer un soin
+  & tarifs          ou un pack (catégorie, durée, prix au cabinet et à domicile, fourchette
+                    de prix), avec un aperçu en direct. Modifier, masquer ou supprimer une
+                    prestation. Les changements s'affichent tout de suite sur le site.
+  Paramètres        Numéro WhatsApp, téléphone, e-mail de contact, réseaux sociaux,
+                    e-mail qui reçoit les demandes, expéditeur, serveur SMTP, test d'envoi.
+  Images & vidéos   Toutes les photos et vidéos du site, page par page : « Remplacer »,
+                    « Image d'attente » (vidéos), « Rétablir l'original ». Galerie :
+                    ajouter plusieurs photos, retirer, changer l'ordre. Photos réduites
+                    automatiquement ; vidéos MP4 conseillées (courtes, sans son).
+
+NOUVELLES DEMANDES ET BON DE RÉSERVATION PDF
+--------------------------------------------
+  - Chaque demande envoyée depuis le site crée un bon de réservation PDF
+    (référence, soin, date, lieu, client, tarif).
+  - Il est envoyé automatiquement par e-mail à l'adresse notify_email (avec le PDF
+    joint) et au client s'il a indiqué son e-mail dans le formulaire.
+  - Le message WhatsApp / SMS / e-mail du client contient le lien du PDF.
+    (WhatsApp et les SMS ne permettent pas de joindre un fichier depuis un site :
+    c'est le lien qui est envoyé. Sur téléphone, le bouton « Partager » du site
+    envoie le fichier lui-même dans WhatsApp.)
+  - Dans l'administration, chaque nouvelle demande s'affiche dans une carte
+    détaillée en haut à droite, avec un petit son et le nombre dans l'onglet.
+    Autorisez les notifications du navigateur pour être prévenu même quand
+    l'onglet est en arrière-plan. Le bouton « Bon PDF » ouvre le bon.
+  - En local (XAMPP), les e-mails ne partent pas : c'est normal, ils partiront
+    une fois le site chez l'hébergeur.
+
+SÉCURITÉ ET DONNÉES PERSONNELLES
+--------------------------------
+  - Mots de passe chiffrés ; blocage de 15 minutes après 8 tentatives ratées ;
+    session fermée après 4 heures d'inactivité ; protection contre les envois en
+    masse (5 demandes par heure et par visiteur) et contre les robots.
+  - Les statistiques de visite n'utilisent ni cookie ni adresse IP enregistrée :
+    chaque visiteur est compté de façon anonyme, jour par jour.
+  - Les données des clients (nom, téléphone, adresse) ne sont visibles que dans
+    l'administration. Pensez à publier une politique de confidentialité.
+  - Sauvegarde : dans phpMyAdmin, onglet « Exporter » de la base (format SQL),
+    à faire régulièrement (ou activez les sauvegardes automatiques de l'hébergeur).
+
+BON À SAVOIR
+------------
+  - L'alerte e-mail utilise la fonction mail() de l'hébergeur. Si elle n'arrive pas,
+    vérifiez les courriers indésirables, ou demandez à l'hébergeur d'activer l'envoi.
+  - Les messages au client (confirmation, report, annulation) partent depuis votre
+    WhatsApp : le texte est préparé, il suffit d'appuyer sur « Envoyer ».
+  - Pour réinitialiser le mot de passe oublié : supprimez les lignes admin_user et
+    admin_hash de la table « settings » dans phpMyAdmin (ou demandez au
+    développeur), puis retournez sur /admin/ pour recréer le compte.

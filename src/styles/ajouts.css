@@ -1,0 +1,202 @@
+/*
+  Ajouts à la charte d'origine (index.css reste identique à la maquette) :
+  section « l'écoute », barre de navigation mobile,
+  invitation à installer l'app (PWA) et corrections responsive.
+*/
+
+/* ============ Section « l'écoute » : texte + composition d'images ============ */
+.st2 .st-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,6vw,96px);align-items:center}
+.st2 p{font-size:clamp(28px,3.5vw,52px);max-width:20ch}
+.st-vis{position:relative;width:100%;max-width:470px;aspect-ratio:4/5;justify-self:end}
+.st-line{position:absolute;top:-18px;right:-18px;bottom:calc(9% + 18px);left:calc(13% + 18px);border:1px solid var(--or);border-radius:999px 999px 28px 28px;opacity:.6}
+.st-arch{position:absolute;top:0;right:0;bottom:9%;left:13%;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(15,47,21,.6)}
+.st-arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+.st-round{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--ivoire);box-shadow:0 24px 50px -24px rgba(15,47,21,.55)}
+.st-round img{width:100%;height:100%;object-fit:cover}
+.st-chip{position:absolute;top:7%;left:0;display:flex;align-items:center;gap:8px;background:var(--vert);color:#fff;border-radius:999px;padding:11px 18px;font:500 13px/1 var(--sans);box-shadow:0 16px 34px -14px rgba(15,47,21,.6);white-space:nowrap}
+.st-chip .ico{width:17px;height:17px;color:var(--or-clair)}
+.st-card{position:absolute;right:-5%;bottom:17%;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px 18px 14px 14px;box-shadow:0 24px 50px -22px rgba(15,47,21,.5)}
+.st-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--vert);color:var(--or-clair);flex:none}
+.st-card .ic .ico{width:20px;height:20px}
+.st-card b{display:block;font:700 16px/1.2 var(--serif);color:var(--vert)}
+.st-card small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.st-arch[data-reveal],.st-round[data-reveal],.st-chip[data-reveal],.st-card[data-reveal]{clip-path:none}
+@media(max-width:900px){
+  .st2 .st-grid{grid-template-columns:1fr}
+  .st2 p{max-width:none}
+  .st-vis{justify-self:center;max-width:400px;margin-top:10px}
+}
+@media(max-width:480px){
+  .st-vis{width:92%}
+  .st-card{right:-4%;padding:12px 14px 12px 12px}
+  .st-card .ic{width:36px;height:36px}
+  .st-card b{font-size:14.5px}
+}
+
+/* ============ Barre de navigation mobile (collée en bas, opaque) ============ */
+.bnav{display:none}
+@media(max-width:940px){
+  :root{--bnav-h:calc(66px + env(safe-area-inset-bottom))}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
+    height:var(--bnav-h);padding:8px 4px calc(8px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--nuit);
+    border-top:1px solid rgba(242,216,124,.18);box-shadow:0 -12px 30px -14px rgba(0,0,0,.45)}
+  .bn{display:grid;justify-items:center;gap:5px;color:rgba(255,255,255,.62);font:500 10.5px/1 var(--sans);letter-spacing:.01em;-webkit-tap-highlight-color:transparent;transition:color .3s}
+  .bn small{font:inherit;white-space:nowrap}
+  .bn .bi{width:44px;height:30px;border-radius:12px;display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
+  .bn .ico{width:21px;height:21px}
+  .bn:active .bi{transform:scale(.9)}
+  .bn.on{color:var(--or-clair)}
+  .bn.on .bi{background:rgba(242,216,124,.14)}
+  .bn.main{color:var(--or-clair)}
+  .bn.main .bi{width:54px;height:54px;margin-top:-28px;border-radius:50%;background:var(--or);color:var(--nuit);box-shadow:0 0 0 5px var(--nuit),0 10px 22px -8px rgba(202,163,69,.75)}
+  .bn.main .ico{width:24px;height:24px}
+  .bn.main.on .bi{background:var(--or-clair)}
+  .wa-bn .bi{color:#4fd98b}
+  /* la barre remplace le menu burger, le bouton WhatsApp flottant et le curseur personnalisé */
+  .burger,.mmenu,.wa,.cur,.cur-dot{display:none!important}
+  /* rien ne reste caché derrière la barre en bas de page */
+  body{padding-bottom:var(--bnav-h)}
+}
+
+/* ============ Invitation à installer l'application ============ */
+.pwa{position:fixed;left:24px;bottom:24px;z-index:95;width:min(420px,calc(100% - 24px));display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px 14px;align-items:center;
+  background:#fff;border-radius:22px;padding:16px;border:1px solid rgba(25,84,33,.1);box-shadow:0 30px 60px -20px rgba(15,47,21,.5);
+  transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .7s var(--ease),opacity .5s}
+.pwa.on{transform:none;opacity:1;pointer-events:auto}
+.pwa img{border-radius:14px;width:52px;height:52px}
+.pwa-t b{display:block;font:700 17px/1.2 var(--serif);color:var(--vert)}
+.pwa-t span{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.pwa-b{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}
+.pwa .btn{min-height:42px;padding:0 22px;margin:0;font-size:14px;display:inline-flex}
+.pwa .later{border:0;background:none;color:var(--mute);font:500 14px/1 var(--sans);cursor:pointer;padding:0 14px;min-height:42px}
+.pwa .share{width:16px;height:16px;vertical-align:-3px;stroke:var(--vert);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:940px){.pwa{left:12px;right:12px;width:auto;bottom:calc(var(--bnav-h) + 14px)}}
+
+/* ============ Espacement avant les blocs d'appel à l'action ============ */
+.cta-gap{height:clamp(70px,9vw,120px)}
+
+/* ============ Pied de page : accès administrateur ============ */
+.ft .bottom{align-items:center}
+.ft-admin{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(242,216,124,.28);color:rgba(255,255,255,.62);font:500 12.5px/1 var(--sans);transition:color .3s,border-color .3s,background .3s}
+.ft-admin .ico{width:14px;height:14px;color:var(--or-clair)}
+.ft-admin:hover{color:#fff;border-color:var(--or);background:rgba(202,163,69,.12)}
+
+/* ============ Corrections responsive : tablette et mobile (≤ 940 px) ============ */
+@media(max-width:940px){
+  .hd .wrap{padding-top:env(safe-area-inset-top)}
+  .hd.solid{background:var(--ivoire)!important;-webkit-backdrop-filter:none;backdrop-filter:none} /* en-tête opaque : le texte dessous ne transparaît plus */
+  /* hauts de page : texte et boutons au-dessus de la barre du bas */
+  .hero{min-height:calc(100svh - var(--bnav-h))}
+  .hero .wrap{padding-top:120px;padding-bottom:48px}
+  .hero.short{min-height:0}
+  .hero.short .wrap{padding-top:140px;padding-bottom:56px}
+  .scroll-cue{display:none}
+  /* citation : moins de vide au-dessus du texte */
+  .quote{min-height:70svh}
+  .quote .wrap{padding-top:30svh;padding-bottom:60px}
+  /* pied de page plus compact */
+  .ft{padding-top:70px;margin-top:70px}
+  .ft .giant{margin-top:50px}
+  .ft .bottom{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+/* ============ Corrections responsive : mobile (≤ 600 px) ============ */
+@media(max-width:600px){
+  /* en-tête */
+  .hd .logo{width:96px;height:60px}
+  .hd.solid .wrap{height:64px}
+  /* titres */
+  .hero .label{font-size:12px;gap:8px}
+  .hero .label::before{width:22px}
+  .hero h1{font-size:clamp(36px,10.5vw,52px)}
+  .hero.short h1{font-size:clamp(34px,10vw,46px)}
+  .hero .lead{margin-top:18px;font-size:15.5px}
+  .h2{font-size:clamp(29px,8.2vw,42px)}
+  .cta h2{font-size:clamp(32px,9vw,46px)}
+  /* boutons pleine largeur */
+  .hero .btns,.cta .btns{margin-top:26px;flex-direction:column;align-items:stretch;gap:12px}
+  .hero .btns .btn,.cta .btns .btn{justify-content:center;margin:0}
+  /* espacements des sections */
+  .band{padding:64px 0}
+  .sec-hd{gap:16px;margin-bottom:28px}
+  .statement{padding:64px 0}
+  .statement .sig{margin-top:28px}
+  .cta .wrap{padding-block:64px}
+  .cta{min-height:0}
+  /* cartes de soins */
+  .soin{padding:20px}
+  /* packs (fond vert) : nom en haut, prix et durée en dessous */
+  .pk{grid-template-columns:1fr auto;gap:10px 14px;padding:22px 2px}
+  .pk h3{grid-column:1/-1;font-size:22px}
+  .pk .du{grid-row:2;grid-column:1;justify-self:start;padding:8px 14px;font-size:13px}
+  .pk .pr{grid-row:2;grid-column:2;text-align:right;font-size:24px}
+  .pk .pr small{font-size:11.5px}
+  /* citation */
+  .quote blockquote{font-size:clamp(26px,7.6vw,36px)}
+  /* chiffres (à propos) */
+  .stat,.stat+.stat{padding:26px 0}
+  .stat .n{font-size:64px}
+  /* orbite des engagements : texte central lisible */
+  .orbit{max-width:100%}
+  .orbit .center{inset:20%;padding:7%}
+  .orbit .center svg{width:24px;height:24px;margin-bottom:6px}
+  .orbit .center b{font-size:15.5px}
+  .orbit .center span{font-size:11.5px;line-height:1.35;margin-top:5px}
+  /* tarifs */
+  .switch{display:grid;width:100%}
+  /* contact */
+  .zone{padding-top:64px}
+  /* pied de page : navigation et soins côte à côte */
+  .ft .grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .ft .grid>.ft-brand,.ft .grid>.ft-contact{grid-column:1/-1}
+  .ft .lg{width:140px}
+  .ft ul{gap:10px;font-size:14.5px}
+  .ft .giant{font-size:25vw;margin-top:36px}
+}
+
+/* ============ Carrousels horizontaux (mobile / tablette) ============ */
+/* « Nos soins » et « Le soin vient à vous » : glisser de gauche à droite au doigt ou à la souris */
+@media(max-width:900px){
+  .soins,.hz .rail{
+    overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;   /* inertie sur iPhone */
+    overscroll-behavior-x:contain;      /* ne déclenche pas le retour arrière du navigateur */
+    scroll-snap-type:x mandatory;
+    cursor:grab;
+  }
+  .soin,.hz .card{scroll-snap-align:start}
+  .soins img,.soins video,.hz .rail img{-webkit-user-drag:none;user-select:none}
+}
+
+/* =====================================================================
+   BON DE RÉSERVATION PDF (étape 4 du formulaire de contact)
+   ===================================================================== */
+.bon-pdf{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-top:18px;padding:16px 18px;border-radius:16px;border:1px dashed rgba(25,84,33,.28);background:#fff}
+.bon-pdf>.ico{width:30px;height:30px;color:var(--or);grid-row:span 2}
+.bon-pdf b{display:block;font-weight:500;color:var(--vert)}
+.bon-pdf span{font-size:13px;color:var(--mute)}
+.bon-pdf-btns{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.bon-pdf-btns .btn{min-height:40px;padding:0 16px;font-size:13.5px}
+.bon-pdf-btns .btn .ico{width:16px;height:16px}
+@media(max-width:600px){
+  .bon-pdf{grid-template-columns:1fr}
+  .bon-pdf>.ico{grid-row:auto}
+  .bon-pdf-btns{grid-column:1}
+  #form .btns .btn{flex:1 1 auto}
+}
+
+/* =====================================================================
+   FORMULAIRE — étape 4 : confirmation après le clic, demande non enregistrée
+   ===================================================================== */
+.done .ok.warn{background:#a33a1e;color:#fff}
+.sent-ok{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(67,121,16,.1);color:var(--vert);animation:sentIn .45s cubic-bezier(.22,1,.36,1)}
+.sent-ok>.ico{flex:none;width:22px;height:22px;margin-top:1px}
+.sent-ok b{display:block;font-weight:500}
+.sent-ok span{font-size:13.5px;color:var(--mute)}
+@keyframes sentIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* =====================================================================
+   RÉSEAUX SOCIAUX — pastilles cliquables (mêmes styles que les pastilles d'origine)
+   ===================================================================== */
+.soc a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:13px;color:inherit;text-decoration:none;transition:background .25s,border-color .25s}
+.soc a:hover{background:rgba(255,255,255,.08);border-color:rgba(202,163,69,.6)}

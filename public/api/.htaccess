@@ -1,0 +1,4 @@
+# Fichiers internes de l'API : jamais accessibles depuis le navigateur.
+<FilesMatch "^(config\.php|dounea\.sql|pdf\.php|media\.php|settings\.php|\.user\.ini)$">
+  Require all denied
+</FilesMatch>
